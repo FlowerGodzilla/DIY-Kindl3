@@ -1,0 +1,19 @@
+[Unit]
+Description=Pi Reader (offline PDF reader)
+After=local-fs.target systemd-user-sessions.service
+# The reader owns the screen, so the text login prompt on it is switched off.
+Conflicts=getty@tty1.service
+
+[Service]
+User=__USER__
+SupplementaryGroups=video render input
+Environment=SDL_VIDEODRIVER=kmsdrm
+Environment=READER_LIBRARY=/boot/firmware/library
+Environment=READER_DATA=/var/lib/pi-reader
+Environment=READER_SLEEP_SECS=300
+ExecStart=/opt/pi-reader/pi-reader
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
